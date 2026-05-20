@@ -37,7 +37,10 @@ async function getGithubToken(): Promise<string | undefined> {
 export async function getProfileStats(): Promise<GithubProfile | null> {
   try {
     const token = await getGithubToken();
-    const headers: Record<string, string> = {};
+    const headers: Record<string, string> = {
+      "User-Agent": "Daniel-Cioban-Portfolio",
+      "Accept": "application/vnd.github.v3+json"
+    };
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
     }
@@ -63,7 +66,10 @@ export async function getProfileStats(): Promise<GithubProfile | null> {
 export async function getTopRepos(): Promise<GithubRepo[]> {
   try {
     const token = await getGithubToken();
-    const headers: Record<string, string> = {};
+    const headers: Record<string, string> = {
+      "User-Agent": "Daniel-Cioban-Portfolio",
+      "Accept": "application/vnd.github.v3+json"
+    };
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
     }
