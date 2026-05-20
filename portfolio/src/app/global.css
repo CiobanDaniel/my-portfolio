@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ──────────────────────────────────────── */
+:root {
+  /* Dark (default) */
+  --bg:            #0c0b09;
+  --bg-surface:    #161411;
+  --bg-card:       rgba(255,255,255,0.03);
+  --fg:            #ece8df;
+  --fg-muted:      #9e9080;
+  --fg-dim:        #3d3830;
+  --accent:        #f59e0b;
+  --accent-dim:    rgba(245,158,11,0.13);
+  --accent-glow:   rgba(245,158,11,0.06);
+  --border:        rgba(255,255,255,0.08);
+  --border-accent: rgba(245,158,11,0.32);
+
+  color-scheme: dark;
+}
+
+/* Light mode */
+.light {
+  --bg:            #faf8f4;
+  --bg-surface:    #ede9e1;
+  --bg-card:       rgba(0,0,0,0.03);
+  --fg:            #18150e;
+  --fg-muted:      #4a4035;
+  --fg-dim:        #b8b0a4;
+  --accent:        #b45309;
+  --accent-dim:    rgba(180,83,9,0.1);
+  --accent-glow:   rgba(180,83,9,0.05);
+  --border:        rgba(0,0,0,0.1);
+  --border-accent: rgba(180,83,9,0.3);
+
+  color-scheme: light;
+}
+
+/* ─── Tailwind v4 theme mapping ──────────────────────────── */
+/* stylelint-disable at-rule-no-unknown */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* ─── Selection ──────────────────────────────────────────── */
+::selection { background: rgba(245,158,11,0.28); color: #fff; }
+
+/* ─── Amber top-line accent ──────────────────────────────── */
+/* A single pixel-thin amber gradient across the very top of the viewport.
+   Static, zero animation cost, gives the page a strong branded entry point. */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 30%,
+    var(--accent) 70%,
+    transparent 100%
+  );
+  opacity: 0.7;
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* ─── Ambient blobs — static, own compositor layer ──────── */
+.ambient-blob {
+  will-change: transform;
+  transform: translateZ(0);
+}
