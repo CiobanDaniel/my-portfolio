@@ -22,7 +22,12 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.key
+*.p12
+id_rsa
+id_rsa.*
 
 # debug
 npm-debug.log*
@@ -33,6 +38,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+secrets/
+credentials.json
+credentials*.json
 
 # vercel
 .vercel

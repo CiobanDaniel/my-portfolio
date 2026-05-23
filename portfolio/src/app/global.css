@@ -14,6 +14,8 @@
   --accent-glow:   rgba(245,158,11,0.06);
   --border:        rgba(255,255,255,0.08);
   --border-accent: rgba(245,158,11,0.32);
+  --nav-bg:        color-mix(in srgb, var(--bg) 55%, transparent);
+  --nav-mobile-bg: color-mix(in srgb, var(--bg) 80%, transparent);
 
   color-scheme: dark;
 }

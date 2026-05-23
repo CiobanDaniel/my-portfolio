@@ -120,7 +120,7 @@ export default function PortfolioUI({ profile, repos }: Props) {
       {/* ── Navigation ──────────────────────────────────────── */}
       <nav
         className="fixed top-0 w-full z-[100] backdrop-blur-md"
-        style={{ borderBottom: "1px solid var(--border)", background: "rgba(12,11,9,0.55)" }}
+        style={{ borderBottom: "1px solid var(--border)", background: "var(--nav-bg)" }}
       >
         <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
           {/* Wordmark */}
@@ -181,7 +181,7 @@ export default function PortfolioUI({ profile, repos }: Props) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              style={{ borderTop: "1px solid var(--border)", background: "rgba(12,11,9,0.8)" }}
+              style={{ borderTop: "1px solid var(--border)", background: "var(--nav-mobile-bg)" }}
               className="md:hidden backdrop-blur-sm overflow-hidden"
             >
               {NAV.map((link) => (
