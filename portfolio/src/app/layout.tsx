@@ -1,35 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import "./global.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Daniel Cioban — Portfolio",
+  metadataBase: new URL("https://daniel.cioban.dev"),
+  title: "Daniel Cioban — Software Engineer",
   description:
-    "Final-year Computer Engineering student specializing in Web Development and Embedded Systems. Explore my projects, GitHub stats, and contact me.",
-  // Using Next.js metadata.icons overrides the default favicon.ico completely.
-  // Make sure to DELETE /public/favicon.ico if it still exists — Next.js
-  // serves that file directly and it will win over any <link> tag otherwise.
+    "Computer Science B.Eng. graduate and M.Sc. student in Computer Science & Engineering. Building software across web platforms, distributed systems, and embedded hardware.",
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
-    title: "Daniel Cioban — Portfolio",
-    description: "Computer Engineering · Web & Embedded Systems",
+    title: "Daniel Cioban — Software Engineer",
+    description:
+      "M.Sc. Computer Science & Engineering · Web Platforms, Distributed & Embedded Systems",
+    url: "https://daniel.cioban.dev",
+    siteName: "Daniel Cioban",
     type: "website",
   },
 };
@@ -37,18 +23,23 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // Read theme preference cookie — runs server-side so there's zero flash
+  // Default to light mode unless the user explicitly toggled dark mode
   const cookieStore = await cookies();
-  const theme = cookieStore.get("theme")?.value === "light" ? "light" : "dark";
+  const theme = cookieStore.get("theme")?.value === "dark" ? "dark" : "light";
+  const themeColor = theme === "dark" ? "#0c0b09" : "#faf8f4";
 
   return (
     <html lang="en" className={theme}>
       <head>
-        <meta name="theme-color" content="#0c0b09" />
+        <meta name="theme-color" content={themeColor} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap"
+        />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

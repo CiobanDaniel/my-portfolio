@@ -1,40 +1,51 @@
 @import "tailwindcss";
 
 /* ─── Design tokens ──────────────────────────────────────── */
-:root {
-  /* Dark (default) */
+:root,
+.light {
+  /* Light (default) */
+  --bg:            #faf8f4;
+  --bg-surface:    #ede9e1;
+  --bg-card:       rgba(24, 21, 14, 0.028);
+  --bg-elevated:   #ffffff;
+  --fg:            #18150e;
+  --fg-muted:      #54493c;
+  --fg-dim:        #b8b0a4;
+  --accent:        #b45309;
+  --accent-fg:     #faf8f4;
+  --accent-dim:    rgba(180, 83, 9, 0.11);
+  --accent-glow:   rgba(180, 83, 9, 0.06);
+  --border:        rgba(24, 21, 14, 0.1);
+  --border-accent: rgba(180, 83, 9, 0.34);
+  --nav-bg:        color-mix(in srgb, var(--bg) 72%, transparent);
+  --nav-mobile-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+  --success:       #15803d;
+  --error:         #dc2626;
+
+  color-scheme: light;
+}
+
+/* Dark mode */
+.dark {
   --bg:            #0c0b09;
   --bg-surface:    #161411;
-  --bg-card:       rgba(255,255,255,0.03);
+  --bg-card:       rgba(255, 255, 255, 0.03);
+  --bg-elevated:   #1c1915;
   --fg:            #ece8df;
   --fg-muted:      #9e9080;
   --fg-dim:        #3d3830;
   --accent:        #f59e0b;
-  --accent-dim:    rgba(245,158,11,0.13);
-  --accent-glow:   rgba(245,158,11,0.06);
-  --border:        rgba(255,255,255,0.08);
-  --border-accent: rgba(245,158,11,0.32);
-  --nav-bg:        color-mix(in srgb, var(--bg) 55%, transparent);
-  --nav-mobile-bg: color-mix(in srgb, var(--bg) 80%, transparent);
+  --accent-fg:     #0c0b09;
+  --accent-dim:    rgba(245, 158, 11, 0.13);
+  --accent-glow:   rgba(245, 158, 11, 0.06);
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(245, 158, 11, 0.32);
+  --nav-bg:        color-mix(in srgb, var(--bg) 62%, transparent);
+  --nav-mobile-bg: color-mix(in srgb, var(--bg) 86%, transparent);
+  --success:       #4ade80;
+  --error:         #f87171;
 
   color-scheme: dark;
-}
-
-/* Light mode */
-.light {
-  --bg:            #faf8f4;
-  --bg-surface:    #ede9e1;
-  --bg-card:       rgba(0,0,0,0.03);
-  --fg:            #18150e;
-  --fg-muted:      #4a4035;
-  --fg-dim:        #b8b0a4;
-  --accent:        #b45309;
-  --accent-dim:    rgba(180,83,9,0.1);
-  --accent-glow:   rgba(180,83,9,0.05);
-  --border:        rgba(0,0,0,0.1);
-  --border-accent: rgba(180,83,9,0.3);
-
-  color-scheme: light;
 }
 
 /* ─── Tailwind v4 theme mapping ──────────────────────────── */
@@ -42,8 +53,8 @@
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--fg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ─── Base ───────────────────────────────────────────────── */
@@ -52,23 +63,24 @@ html { scroll-behavior: auto; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* ─── Scrollbar ──────────────────────────────────────────── */
-::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 
 /* ─── Selection ──────────────────────────────────────────── */
-::selection { background: rgba(245,158,11,0.28); color: #fff; }
+::selection {
+  background: var(--accent-dim);
+  color: var(--fg);
+}
 
-/* ─── Amber top-line accent ──────────────────────────────── */
-/* A single pixel-thin amber gradient across the very top of the viewport.
-   Static, zero animation cost, gives the page a strong branded entry point. */
+/* ─── Top-line accent ────────────────────────────────────── */
 body::before {
   content: '';
   position: fixed;
@@ -83,9 +95,15 @@ body::before {
     var(--accent) 70%,
     transparent 100%
   );
-  opacity: 0.7;
+  opacity: 0.75;
   z-index: 200;
   pointer-events: none;
+}
+
+/* ─── Subtle dot matrix background ───────────────────────── */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 /* ─── Ambient blobs — static, own compositor layer ──────── */

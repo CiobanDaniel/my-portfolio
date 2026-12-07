@@ -1,4 +1,3 @@
-// src/lib/github.ts
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export interface GithubRepo {
@@ -11,6 +10,7 @@ export interface GithubRepo {
   language: string | null;
   stargazers_count: number;
   updated_at: string;
+  fork?: boolean;
 }
 
 export interface GithubProfile {
@@ -34,63 +34,43 @@ async function getGithubToken(): Promise<string | undefined> {
   }
 }
 
-export async function getProfileStats(): Promise<GithubProfile | null> {
+async function githubFetch<T>(url: string): Promise<T | null> {
   try {
     const token = await getGithubToken();
     const headers: Record<string, string> = {
       "User-Agent": "Daniel-Cioban-Portfolio",
-      "Accept": "application/vnd.github.v3+json"
+      Accept: "application/vnd.github.v3+json",
     };
     if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
+      headers.Authorization = `Bearer ${token}`;
     }
 
-    const fetchOptions: any = { 
+    const res = await fetch(url, {
       next: { revalidate: 3600 },
-      headers: headers
-    };
+      headers,
+    } as RequestInit & { next: { revalidate: number } });
 
-    const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, fetchOptions); 
-    
     if (!res.ok) {
-      console.error(`GitHub API Error: ${res.status}`);
+      console.error(`GitHub API Error (${res.status}) for ${url}`);
       return null;
     }
-    return res.json();
+    return (await res.json()) as T;
   } catch (error) {
-    console.error("Error fetching GitHub profile:", error);
+    console.error("Error fetching GitHub data:", error);
     return null;
   }
 }
 
+export async function getProfileStats(): Promise<GithubProfile | null> {
+  return githubFetch<GithubProfile>(
+    `https://api.github.com/users/${GITHUB_USERNAME}`
+  );
+}
+
 export async function getTopRepos(): Promise<GithubRepo[]> {
-  try {
-    const token = await getGithubToken();
-    const headers: Record<string, string> = {
-      "User-Agent": "Daniel-Cioban-Portfolio",
-      "Accept": "application/vnd.github.v3+json"
-    };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    const fetchOptions: any = { 
-      next: { revalidate: 3600 },
-      headers: headers
-    };
-
-    const res = await fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`,
-      fetchOptions
-    );
-    
-    if (!res.ok) {
-       console.error(`GitHub API Error: ${res.status}`);
-       return [];
-    }
-    return res.json();
-  } catch (error) {
-    console.error("Error fetching GitHub repos:", error);
-    return [];
-  }
+  const repos = await githubFetch<GithubRepo[]>(
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=12`
+  );
+  if (!repos) return [];
+  return repos.filter((repo) => !repo.fork);
 }
